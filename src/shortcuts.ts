@@ -22,5 +22,6 @@ export function registerResizeKeyboardShortcuts(window: BrowserWindow) {
     const windowWidth = WINDOW_SIZES[pressedKeyInteger].width
     const windowHeight = WINDOW_SIZES[pressedKeyInteger].height
     window.setSize(windowWidth, windowHeight)
+    event.preventDefault()
   })
 }

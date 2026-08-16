@@ -15,3 +15,11 @@ export function getRatio(width: number, height: number) {
   const r = gcd(width, height)
   return `${width / r}:${height / r}`
 }
+
+export function range(end: number, as_string: boolean): Array<string | number> {
+  const elements = Array.from({ length: end }, (_, i) => i + 1)
+  if (as_string) {
+    return elements.map(String)
+  }
+  return elements
+}

@@ -5,6 +5,7 @@ import { cac } from 'cac'
 import { app } from 'electron'
 import pkgJson from '../package.json'
 import { resolveConfig } from './config'
+import { registerResizeKeyboardShortcuts } from './shortcuts'
 import { createMainWindow } from './window'
 
 let main = null
@@ -26,6 +27,8 @@ cli
     try {
       await app.whenReady()
       main = createMainWindow(config)
+
+      registerResizeKeyboardShortcuts(main)
 
       await main.loadURL(
         config.url.includes('://')

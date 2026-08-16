@@ -16,12 +16,12 @@ export function registerResizeKeyboardShortcuts(window: BrowserWindow) {
     }
 
     const pressedKeyInteger = parseInt(input.key)
-    if (WINDOW_SIZES.length < pressedKeyInteger) {
+    if (pressedKeyInteger > WINDOW_SIZES.length || pressedKeyInteger < 0) {
       return
     }
 
-    const windowWidth = WINDOW_SIZES[pressedKeyInteger].width
-    const windowHeight = WINDOW_SIZES[pressedKeyInteger].height
+    const windowWidth = WINDOW_SIZES[pressedKeyInteger - 1].width
+    const windowHeight = WINDOW_SIZES[pressedKeyInteger - 1].height
     window.setSize(windowWidth, windowHeight)
     event.preventDefault()
   })

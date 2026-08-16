@@ -1,5 +1,6 @@
 import type { BrowserWindow, Event, Input } from 'electron'
 import { WINDOW_SIZES } from './constants'
+import { range } from './utils'
 
 export function registerResizeKeyboardShortcuts(window: BrowserWindow) {
   window.webContents.on('before-input-event', (event: Event, input: Input) => {
@@ -10,7 +11,7 @@ export function registerResizeKeyboardShortcuts(window: BrowserWindow) {
       return
     }
 
-    if (!Array.from({ length: 9 }, (_, i) => String(i + 1)).includes(pressedInput)) {
+    if (!range(9, true).includes(pressedInput)) {
       return
     }
 
